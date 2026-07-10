@@ -1,29 +1,15 @@
-/* ===== GLOBAL RESET & BASE ===== */
-*, *::before, *::after { box-sizing: border-box; }
-
 body {
   background-color: lightcyan;
   font-family: Arial, sans-serif;
-  margin: 0;
   width: auto;
 }
 
-/* ===== NAVBAR ===== */
 #bar {
-  background-color: #001e80;
-  width: 100%;
-  color: white;
-  padding: 10px;
-  font-size: 18px;
-  display: flex;
   flex-direction: row;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  font-family: "Times New Roman";
+  border-radius: 16px;
 }
 
-/* ICC Events Dropdown */
 .dropdown {
   position: relative;
   display: inline-block;
@@ -35,20 +21,23 @@ body {
   color: white;
   padding: 10px;
   font-size: 16px;
-  border: 2px solid rgba(255, 255, 255, 1);
+  border: none;
   cursor: pointer;
-  width: 200px;
-  display: flex;
-  align-items: center;
+  width: 250px;
+  border: 2px solid rgba(255, 255, 255, 1);
+}
+
+hr#drop {
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 1);
 }
 
 .dropdown-content {
   display: none;
   position: absolute;
   background-color: #0559d6;
-  min-width: 260px;
+  min-width: 250px;
   box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
-  z-index: 999;
 }
 
 .dropdown-content a {
@@ -65,84 +54,176 @@ body {
   margin-right: 10px;
 }
 
-.dropdown-content hr {
-  margin: 0;
-  border: 0.001px solid rgba(255, 255, 255, 0.5);
-}
-
-.dropdown-content a:hover {
-  background-color: rgba(255,255,255,0.15);
-}
-
 .dropdown-content.show {
   display: block;
 }
 
 #more {
   font-weight: bold;
-  font-size: 13px;
 }
 
-/* Navbar Links */
-.nav-link {
+header#bar {
+  background-color: #001e80;
+  width: auto;
+  color: white;
+  padding: 10px;
+  font-size: 18px;
+  display: flex;
+  font-family: "Times New Roman";
+}
+
+#barlink {
   color: white;
   text-align: center;
-  margin: 0 4px;
-  text-decoration: none;
+  margin-left: 10px;
+  margin-right: 10px;
+  margin-top: 7px;
 }
-
-.nav-sep {
-  color: white;
-  margin: 0 4px;
+#barlink1 {
+  margin-left: auto;
+  margin-top: 7px;
 }
-
-/* ===== SHARED BUTTON CLASS (replaces all id="btn") ===== */
-.btn {
+#btn {
+  display: block;
+  width: 100%;
   background: #7b1fa2;
   color: #fff;
   text-align: center;
   padding: 10px;
   border-radius: 6px;
   font-weight: bold;
+  text-decoration: dotted;
+  margin-bottom: 15px;
   border: #fff solid 2px;
-  cursor: pointer;
-  font-size: 14px;
-  transition: background 0.2s;
 }
 
-.btn:hover {
-  background: #6a0080;
+#icon {
+  font-size: 12px;
+  float: right;
+  margin-left: 5px;
+  margin-top: 7px;
 }
 
-.btn-nav {
-  background: transparent;
+#icon1 {
+  font-size: 12px;
+  float: right;
+  margin-left: 25px;
+}
+
+#icon2 {
+  font-size: 12px;
+  float: right;
+  margin-left: 105px;
+}
+
+#topstories {
+  padding: 20px;
+  margin-top: 20px;
+  background-color: #002d80;
+  display: flex;
+  gap: 50px;
+  height: 150px;
+  border-radius: 16px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+}
+
+.story {
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+.circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #5a0d68;
   color: white;
-  border: 1px solid rgba(255,255,255,0.4);
-  padding: 6px 12px;
-  border-radius: 4px;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 14px;
-  font-family: "Times New Roman";
-  transition: background 0.2s;
+  font-weight: bold;
+  border: 3px solid #00aaff;
+  margin-left: 40px;
 }
 
-.btn-nav:hover {
-  background: rgba(255,255,255,0.15);
+.circle-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #00aaff;
 }
 
-/* Search button in navbar pushed to right */
-#search-link {
-  margin-left: auto;
+p {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ccc;
+  margin-left: 20px;
 }
 
-/* ===== FOOTER ===== */
+.news-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.news-card {
+  background: #005c80;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 300px;
+  width: 400px;
+  padding: 10px;
+}
+
+.news-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.news-content {
+  padding: 10px;
+  color: white;
+  font-weight: bold;
+}
+
+.news-category {
+  font-size: 12px;
+  color: red;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.news-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #ccc;
+}
+
+.news-time {
+  font-size: 12px;
+  color: #888;
+  font-weight: bold;
+}
+
 footer {
-  background-color: #001e80;
+  background-color: #0288d1;
   color: white;
   text-align: center;
   padding: 20px 0;
   margin-top: 40px;
-  width: 100%;
 }
 
 .footer-content h3 {
@@ -155,171 +236,41 @@ footer {
   display: flex;
   justify-content: center;
   gap: 20px;
-  padding: 0;
-  margin: 0;
-  flex-wrap: wrap;
 }
 
-.footer-content li {
-  font-size: 16px;
-  background: rgba(255,255,255,0.15);
-  padding: 8px 12px;
-  border-radius: 5px;
-}
-
-/* ===== HOME PAGE ===== */
-#topstories {
-  display: flex;
-  overflow-x: auto;
-  gap: 16px;
-  padding: 16px 20px;
-  background: #f0f4ff;
-  border-bottom: 2px solid #ccd;
-}
-
-.story {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 90px;
-  cursor: pointer;
-}
-
-.circle {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #001e80, #0351c5);
-  color: white;
-  font-size: 11px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 6px;
-  border: 3px solid #fff;
-  box-shadow: 0 2px 8px rgba(0,0,80,0.2);
-  transition: transform 0.2s;
-}
-
-.circle:hover { transform: scale(1.08); }
-
-.circle-img {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid #fff;
-  box-shadow: 0 2px 8px rgba(0,0,80,0.2);
-}
-
-.story p {
-  font-size: 11px;
-  margin: 6px 0 0;
-  text-align: center;
-  max-width: 90px;
-  color: #222;
-}
-
-/* ===== NEWS SECTION ===== */
 #News {
-  padding: 20px;
+  background-color: #003380;
+  border-radius: 16px;
+  padding: 40px;
+  margin-top: 20px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.8);
 }
 
-#News h1, .news-page-title {
-  background-color: #08004d;
-  border-radius: 25px;
-  margin: 0 auto 20px;
-  color: white;
-  text-align: center;
-  width: fit-content;
-  padding: 12px 30px;
+h1{
+  color:white;
+  font-weight:bold;
 }
 
-.news-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-}
-
-.news-card {
-  background: #002d80;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  display: flex;
-  flex-direction: column;
-  width: 340px;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-  text-decoration: none;
-}
-
-.news-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 20px rgba(0,0,100,0.3);
-}
-
-.news-card img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-}
-
-.news-content {
-  padding: 12px;
-  color: white;
-}
-
-.news-category {
-  font-size: 11px;
-  color: #aac4ff;
-  margin-bottom: 4px;
-  font-weight: bold;
-  text-transform: uppercase;
-}
-
-.news-title {
-  font-size: 15px;
-  font-weight: bold;
-  margin-bottom: 8px;
-  color: #e8e8e8;
-  line-height: 1.4;
-}
-
-.news-time {
-  font-size: 12px;
-  color: #88aadd;
-}
-
-/* ===== FIXTURES SECTION ===== */
 #fixtures {
-  padding: 20px;
-}
-
-#fixtures h1 {
-  text-align: center;
-  color: #001e80;
+  margin-top: 20px;
+  border-radius: 16px;
 }
 
 .fixtures-container {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 20px;
-  margin: 20px auto;
-  max-width: 1200px;
+  width: 60%;
+  gap: 40px;
+  margin: 50px auto;
 }
 
 .card {
   background: #fff;
   border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   padding: 20px;
   position: relative;
-  width: 240px;
 }
 
 .format {
@@ -330,78 +281,94 @@ footer {
 
 .status {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 20px;
+  right: 20px;
   background: #eee;
   color: #333;
-  font-size: 11px;
-  padding: 3px 8px;
-  border-radius: 10px;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 12px;
 }
 
 .teams {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 12px 0;
-  font-size: 20px;
+  margin: 15px 0;
+  font-size: 22px;
   font-weight: bold;
 }
 
-.teams span { margin: 0 8px; color: #888; }
+.teams span {
+  margin: 0 10px;
+}
 
 .team-names {
   text-align: center;
-  font-size: 13px;
+  font-size: 14px;
   color: #666;
   margin-bottom: 10px;
 }
 
 .details {
-  font-size: 13px;
+  font-size: 14px;
   color: #444;
-  margin: 6px 0;
+  margin: 8px 0;
 }
 
-.card .btn {
-  width: 100%;
-  margin-top: 12px;
+.details i {
+  margin-right: 8px;
+  color: #0288d1;
+}
+
+#btn {
   display: block;
+  width: 100%;
+  background: #7b1fa2;
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-top: 15px;
 }
 
-/* Reminder active state */
-.btn.reminded {
-  background: #1b7a1b;
-  border-color: #1b7a1b;
+#btn:hover {
+  background: #6a0080;
 }
 
-/* ===== ICON DROPDOWN ARROW ===== */
-#icon { font-size: 12px; margin-left: 4px; }
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 768px) {
-  #bar {
-    flex-wrap: wrap;
-    padding: 8px;
-    gap: 6px;
-  }
-
-  .dropdown { margin-right: 0; width: 100%; }
-  .dropbtn { width: 100%; }
-
-  .news-card { width: 90vw; }
-  .card { width: 90vw; }
-
-  .fixtures-container { gap: 12px; }
-
-  #topstories { gap: 10px; padding: 12px; }
-  .circle { width: 68px; height: 68px; font-size: 10px; }
-  .circle-img { width: 68px; height: 68px; }
-
-  .footer-content ul { flex-direction: column; align-items: center; gap: 8px; }
+#fixtures {
+  background-color: #003380;
+  padding: 40px;
+  margin-top: 40px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.8);
+  margin: 10px;
+  margin-top: 20px;
 }
 
-@media (max-width: 480px) {
-  .btn-nav { padding: 5px 8px; font-size: 12px; }
-  #News h1, .news-page-title { width: 90%; font-size: 18px; }
+#fixtures h1 {
+  text-align: center;
+  font-weight: bold;
+  color: red;
+}
+.horizontal-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.horizontal-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.horizontal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+}
+
+.horizontal-scroll > * {
+  display: inline-block;
+  vertical-align: top;
 }
